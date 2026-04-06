@@ -8,7 +8,7 @@ if (Test-Path $file) {
     $bytes = [System.IO.File]::ReadAllBytes($file)
     $hex = ($bytes | ForEach-Object { $_.ToString("X2") }) -join ''
     
-    # 每 50 字元切一塊，過濾空值
+    # 每50字元切一塊，過濾空值
     $chunks = $hex -split '(.{50})' | Where-Object { $_ -ne "" }
     $total = $chunks.Count
     $current = 0
